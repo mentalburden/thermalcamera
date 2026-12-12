@@ -2,6 +2,10 @@
 
 A local thermal camera viewer for Linux. View live temperatures, adjust palettes, and save photos, MP4 clips, or raw frames. Vibe coded by @mntlbrdn
 
+![ThermalMaster P1 viewer, screenshot 1](screenshots/screenshot1.png)
+
+![ThermalMaster P1 viewer, screenshot 2](screenshots/screenshot2.png)
+
 ## Run
 
 Use Python 3.12 and libusb. On Ubuntu, install `python3-venv` and `libusb-1.0-0`. Connect the P1 and run:
@@ -14,6 +18,20 @@ Open http://127.0.0.1:8000. Press Ctrl+C to stop. The first launch needs interne
 
 ## Controls
 
-Use the menu for rotation, temperature units, palettes, and raw capture. The camera and record buttons save PNG photos and MP4 clips up to 30 seconds. Raw frames and metadata are saved in `captures/`.
+Use the menu for rotation, temperature units, palettes, and raw capture. Use **Capture** to save the original USB frame and its JSON metadata in `captures/` for later temperature analysis.
 
 Use `./start.sh --replay captures/FILE.bin` to view a saved frame or `./start.sh --synthetic` to preview the interface without a camera.
+
+## Photos and video
+
+Click the camera button at the bottom right to download a PNG. The browser saves the thermal canvas at its native resolution with the current palette, temperature range, and rotation. Photos and videos exclude the controls, temperature labels, and markers. Use raw capture to preserve the sensor values.
+
+Click the red button to start recording and click it again to stop. The browser buffers up to 30 seconds of rendered frames at 25 FPS and locks rotation during recording. Recording also stops if the stream goes stale. The local server uses FFmpeg to encode the frames as an H.264 MP4, then the viewer displays a download link. Clips are limited to 8 MB.
+
+## USB protocol
+
+The Python driver uses PyUSB and libusb to communicate with the P1 (`3474:45c2`). On interface 0, it sends an 18-byte command with vendor request `0x20`. The command type is big-endian. The remaining numeric fields are little-endian, including the CRC-16/XMODEM checksum over the first 16 bytes. The driver reads an acknowledgement (`0x22`), the response (`0x21`), then a final acknowledgement (`0x22`).
+
+On firmware `00.00.00.04`, streaming starts in two stages. The driver sends the start command, waits one second, selects alternate setting 1 on interface 1, and sends device request `0xEE`. After two seconds it attempts a short read from bulk IN endpoint `0x81`, then sends the start command again.
+
+USB reads can split a frame across transfers. The driver assembles 77,464-byte frames and checks that the 12-byte start and end markers carry matching counters. Between them are a 38,400-byte brightness plane, 640 bytes of metadata, and a 38,400-byte temperature plane. Each of the 160 × 120 temperature samples is an unsigned little-endian 16-bit value. At default gain, the viewer converts each sample using `°C = raw / 64 − 273.15`.
