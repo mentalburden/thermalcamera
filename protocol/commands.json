@@ -1,0 +1,112 @@
+{
+  "name": {
+    "type": 257,
+    "param": 129,
+    "register": 1,
+    "response": 30,
+    "hex": "0101810001000000000000001e0000004f90",
+    "policy": "identity",
+    "verification": "hardware-verified",
+    "firmware": "00.00.00.04"
+  },
+  "firmware": {
+    "type": 257,
+    "param": 129,
+    "register": 2,
+    "response": 12,
+    "hex": "0101810002000000000000000c0000001f63",
+    "policy": "identity",
+    "verification": "hardware-verified",
+    "firmware": "00.00.00.04"
+  },
+  "part": {
+    "type": 257,
+    "param": 129,
+    "register": 6,
+    "response": 64,
+    "hex": "01018100060000000000000040000000654f",
+    "policy": "deferred",
+    "verification": "computationally-verified",
+    "firmware": "unverified"
+  },
+  "serial": {
+    "type": 257,
+    "param": 129,
+    "register": 7,
+    "response": 64,
+    "hex": "01018100070000000000000040000000104c",
+    "policy": "deferred",
+    "verification": "computationally-verified",
+    "firmware": "unverified"
+  },
+  "hardware": {
+    "type": 257,
+    "param": 129,
+    "register": 10,
+    "response": 64,
+    "hex": "010181000a00000000000000400000001959",
+    "policy": "deferred",
+    "verification": "computationally-verified",
+    "firmware": "unverified"
+  },
+  "model": {
+    "type": 257,
+    "param": 129,
+    "register": 15,
+    "response": 64,
+    "hex": "010181000f0000000000000040000000b857",
+    "policy": "deferred",
+    "verification": "computationally-verified",
+    "firmware": "unverified"
+  },
+  "status": {
+    "type": 4129,
+    "param": 129,
+    "register": 0,
+    "response": 2,
+    "hex": "1021810000000000000000000200000095d1",
+    "policy": "query",
+    "verification": "computationally-verified",
+    "firmware": "unverified"
+  },
+  "start": {
+    "type": 303,
+    "param": 129,
+    "register": 0,
+    "response": 1,
+    "hex": "012f81000000000000000000010000004930",
+    "policy": "stream",
+    "verification": "hardware-verified",
+    "firmware": "00.00.00.04"
+  },
+  "low": {
+    "type": 303,
+    "param": 65,
+    "register": 0,
+    "response": 0,
+    "hex": "012f41000000000000000000000000003c3a",
+    "policy": "disabled",
+    "verification": "computationally-verified",
+    "firmware": "unverified"
+  },
+  "high": {
+    "type": 303,
+    "param": 65,
+    "register": 1,
+    "response": 0,
+    "hex": "012f41000100000000000000000000004939",
+    "policy": "disabled",
+    "verification": "computationally-verified",
+    "firmware": "unverified"
+  },
+  "shutter": {
+    "type": 310,
+    "param": 67,
+    "register": 0,
+    "response": 0,
+    "hex": "01364300000000000000000000000000cd0b",
+    "policy": "gated",
+    "verification": "computationally-verified",
+    "firmware": "unverified"
+  }
+}

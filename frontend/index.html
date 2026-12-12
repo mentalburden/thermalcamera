@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P1 Thermal Monitor</title>
+<style>
+
+*{box-sizing:border-box}
+body{margin:0;background:#070b10;color:#edf3fa;font:15px system-ui;font-variant-numeric:tabular-nums}
+main{height:100dvh;display:flex;overflow:hidden}
+#stage{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;position:relative}
+article{width:min(100%,133.333dvh);position:relative;container-type:inline-size;overflow:clip}
+article:has(.portrait){width:min(100%,75dvh)}
+canvas{display:block;width:100%;image-rendering:pixelated;cursor:crosshair;background:#101720}
+i{position:absolute;transform:translate(-50%,-50%);pointer-events:none;text-shadow:0 0 3px black;font:bold 22px monospace}
+nav,footer,section,.readings{display:flex;align-items:center;gap:10px}
+nav,footer{position:absolute;left:12px;right:12px;pointer-events:none;flex-wrap:wrap}
+nav{top:12px}footer{bottom:12px;font-size:13px}
+.readings,#metrics,#age:not(:empty),#state:not(:empty),#rec:not(:empty){padding:8px 11px;background:#060b13e8;border-radius:8px}
+#low,#cold{color:#58b5ff}#high,#hot,#rec{color:#ff6868}
+#age{color:#ffd17a}#age.live{display:none}
+#state,b,a{color:#60ead6}
+button,select,input{color:inherit;background:#263647;border:1px solid #455362;border-radius:6px;padding:9px;font:inherit}
+button,select{cursor:pointer}button:disabled{opacity:.45}input[type=number]{width:44%}
+
+nav button{pointer-events:auto;background:#0e1927ed;min-width:44px;height:44px;font-size:21px}
+#full{margin-left:auto}
+button:hover:enabled{border-color:#60ead6}
+aside{position:absolute;inset:0 0 0 auto;width:min(315px,calc(100% - 46px));background:#141f2cf7;transform:translateX(calc(100% + 46px));transition:transform .22s ease}
+aside:not([inert]){transform:none;box-shadow:-8px 0 24px #0005}
+.panel{height:100%;padding:16px;overflow:auto}
+#close{position:absolute;right:100%;top:50%;transform:translateY(-50%);border-radius:12px 0 0 12px}
+.icon{display:grid;place-items:center;width:44px;height:44px;padding:0;pointer-events:auto;background:#0e1927ed}
+.icon img{width:24px;height:24px;display:block}
+footer{align-items:end;flex-wrap:nowrap;justify-content:space-between}
+#status{background:#060b13e8;padding:7px 10px;border-radius:8px;line-height:1.5}
+#status span,#status strong{padding:0;background:none}
+#metrics{display:block;color:#cbd6e3}
+#actions{display:flex;gap:6px;align-items:center}
+#actions a{pointer-events:auto;background:#060b13e8;padding:5px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){aside{transition:none}}
+section{justify-content:space-between;margin-bottom:14px}
+#stats{font:16px/1.7 monospace;white-space:pre}
+#bar{height:8px;margin:14px 0 6px;border-radius:5px}
+#pixel{display:block;margin:8px 0 18px}
+#record.active{background:#a32237}
+
+@container(max-width:420px){nav,footer{left:6px;right:6px;gap:4px;font-size:12px}.readings{padding:8px 5px;gap:5px}}
+</style>
+<main>
+<div id="stage">
+<article><canvas width="160" height="120"></canvas><i id="hot"></i><i id="cold"></i>
+<nav>
+<div class="readings"><strong id="low">Low —</strong><strong id="high">High —</strong></div>
+<button class="icon" id="full" title="Enter fullscreen" aria-label="Enter fullscreen"><img src="/icons/full.png" alt=""></button>
+<button class="icon" id="menu" title="Controls" aria-label="Controls" aria-expanded="false" aria-controls="drawer"><img src="/icons/menu.png" alt=""></button>
+</nav>
+<footer>
+<div id="status"><strong id="state">Connecting</strong> <strong id="age">Waiting</strong> <strong id="rec"></strong>
+<span id="metrics"></span></div>
+<div id="actions"><a id="download" hidden>MP4</a>
+<button class="icon" id="photo" title="Save photo" aria-label="Save photo" disabled><img src="/icons/photo.png" alt=""></button>
+<button class="icon" id="quick" title="Record" aria-label="Record" disabled><img src="/icons/record.png" alt=""></button></div>
+</footer>
+<aside id="drawer" inert>
+<button class="icon" id="close" aria-label="Close controls"><img src="/icons/close.png" alt=""></button>
+<div class="panel">
+<div id="stats">—</div><div id="bar"></div><span id="scale"></span><b id="pixel"></b>
+<section><button class="icon" id="left" aria-label="Rotate left"><img src="/icons/left.png" alt=""></button><b id="angle">0°</b><button class="icon" id="right" aria-label="Rotate right"><img src="/icons/right.png" alt=""></button></section>
+<section><select id="palette" aria-label="Palette"><option>Ironbow<option>White Hot<option>Black Hot<option>Predator mode</select>
+<select id="unit" aria-label="Units"><option>°C<option>°F</select></section>
+<section><label><input type="checkbox" checked id="auto"> Automatic range</label></section>
+<section><input id="min" aria-label="Minimum" type="number" value="15"><input id="max" aria-label="Maximum" type="number" value="40"></section>
+<section><button id="link">Disconnect</button><button id="capture">Capture</button></section>
+<section><button id="record" disabled>● Record</button><span id="timer">30 s max</span></section><p id="clip" aria-live="polite"></p>
+<button disabled title="Pending hardware validation">Shutter unavailable</button><p id="result"></p></div></aside></article></div></main>
+<script src="/app.js"></script></html>
