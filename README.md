@@ -1,4 +1,4 @@
-# ThermalMaster P1
+# ThermalCamera Project
 
 View live thermal images from a ThermalMaster P1 on Android or Linux. Vibe coded by @mntlbrdn.
 
